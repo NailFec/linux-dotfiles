@@ -1,4 +1,5 @@
 set -g fish_greeting ""
+set -g fish_key_bindings fish_vi_key_bindings
 
 if status is-interactive
     # Commands to run in interactive sessions can go here
@@ -36,10 +37,13 @@ end
 # set -gx FZF_DEFAULT_OPTS "--height 40% --layout=reverse --border --info=inline"
 # fzf end
 
-alias ls='eza'
-alias tree='eza --tree'
+alias ls='eza --icons=auto --color=auto'
+alias tree='eza --icons=auto --color=auto --tree'
 alias fetch='fastfetch'
 alias fetchs='fastfetch --logo none'
 alias gitl="lazygit"
 
 test -f ~/.config/fish/secrets.fish; and source ~/.config/fish/secrets.fish
+
+set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME
+set -gx PATH $HOME/.cabal/bin /home/nailfec/.ghcup/bin $PATH # ghcup-env
