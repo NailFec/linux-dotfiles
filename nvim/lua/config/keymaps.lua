@@ -21,7 +21,7 @@ end
 local opts = { buffer = true, silent = true }
 
 local CFLAGS =
-    "-x c++ -g -std=gnu++20 -Wall -Wextra -Wshadow -Wconversion -Wfloat-equal -Wduplicated-cond -Wlogical-op -D_GLIBCXX_DEBUG -D_GLIBCXX_ASSERTIONS -fno-omit-frame-pointer -DDAVID "
+    "-x c++ -g -std=gnu++26 -Wall -Wextra -Wshadow -Wconversion -Wfloat-equal -Wduplicated-cond -Wlogical-op -D_GLIBCXX_DEBUG -D_GLIBCXX_ASSERTIONS -fno-omit-frame-pointer -DDAVID "
 
 -- F5: Compile only
 vim.keymap.set("n", "<F5>", function()

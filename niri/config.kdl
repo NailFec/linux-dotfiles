@@ -129,12 +129,13 @@ output "DP-1" {
 output "HDMI-A-1" {
     // BenQ
     mode "2560x1440@59.951"
-    scale 1.25
+    scale 1.5
     position x=2048 y=0
 }
 
 output "eDP-1" {
-    mode "3200x2000@165.000"
+    // mode "3200x2000@165.000"
+    mode "3200x2000@60.000"
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -298,22 +299,22 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "/usr/lib/xdg-desktop-portal-gnome"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "sh" "-c" "killall nautilus 2>/dev/null; exec /home/nailfec/.local/bin/fm1-kitty"
 
-spawn-at-startup "waybar"
-spawn-at-startup "swaync"
+// spawn-at-startup "waybar"
+spawn-at-startup "noctalia"
+// spawn-at-startup "swaync"
 spawn-at-startup "kdeconnectd"
-spawn-at-startup "/home/nailfec/.config/swayidle/auto.sh"
+// spawn-at-startup "/home/nailfec/.config/swayidle/auto.sh"
 // spawn-at-startup "/usr/bin/clash-verge"
 
 spawn-at-startup "elephant"
 spawn-at-startup "walker" "--gapplication-service"
 
-spawn-at-startup "niri-wallpaper-cycle"
+// spawn-at-startup "niri-wallpaper-cycle"
 layer-rule {
     match namespace="^awww-daemonbackdrop$"
     place-within-backdrop true
@@ -393,6 +394,14 @@ window-rule {
 window-rule {
     match app-id="kitty"
     draw-border-with-background false
+}
+
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    draw-border-with-background false
+    background-effect {
+        blur true
+    }
 }
 
 /-window-rule {
@@ -486,9 +495,19 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+A hotkey-overlay-title="Run an Application: walker" { spawn "walker"; }
+    // Mod+A hotkey-overlay-title="Run an Application: walker" { spawn "walker"; }
     Mod+B hotkey-overlay-title="Open a Browser: Vivaldi" { spawn "vivaldi"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "sh" "-c" "pidof hyprlock || hyprlock"; }
+
+    // noctalia
+    Mod+A { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    XF86Cut { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --no-save-to-file --copy-to-clipboard"; }
+    Mod+XF86Cut { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --annotate --format=webp --quality=100 --save-to-file --no-copy-to-clipboard"; }
+    XF86SelectiveScreenshot { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --no-save-to-file --copy-to-clipboard"; }
+    Mod+XF86SelectiveScreenshot { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --annotate --format=webp --quality=100 --save-to-file --no-copy-to-clipboard"; }
+    F16 { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --no-save-to-file --copy-to-clipboard"; }
+    Mod+F16 { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --annotate --format=webp --quality=100 --save-to-file --no-copy-to-clipboard"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -707,8 +726,8 @@ binds {
     Mod+Shift+Equal { set-window-height "+10%"; }
 
     // Move the focused window between the floating and the tiling layout.
-    Mod+V       { toggle-window-floating; }
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    // Mod+V       { toggle-window-floating; }
+    // Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
     // Toggle tabbed column display mode.
     // Windows in this column will appear as vertical tabs,
@@ -727,9 +746,9 @@ binds {
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
-    XF86SelectiveScreenshot { screenshot; }
-    Ctrl+XF86SelectiveScreenshot { screenshot-screen; }
-    Alt+XF86SelectiveScreenshot { screenshot-window; }
+    // XF86SelectiveScreenshot { screenshot; }
+    // Ctrl+XF86SelectiveScreenshot { screenshot-screen; }
+    // Alt+XF86SelectiveScreenshot { screenshot-window; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -763,3 +782,6 @@ environment {
     QT_QPA_PLATFORMTHEME "qt6ct"
     QT_QPA_PLATFORMTHEME_QT6 "qt6ct"
 }
+
+
+include "noctalia.kdl"

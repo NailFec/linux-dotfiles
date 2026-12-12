@@ -42,8 +42,18 @@ alias tree='eza --icons=auto --color=auto --tree'
 alias fetch='fastfetch'
 alias fetchs='fastfetch --logo none'
 alias gitl="lazygit"
+alias rm="trash"
 
 test -f ~/.config/fish/secrets.fish; and source ~/.config/fish/secrets.fish
 
 set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME
 set -gx PATH $HOME/.cabal/bin /home/nailfec/.ghcup/bin $PATH # ghcup-env
+set -gx JAVA_HOME /usr/lib/jvm/default
+set -gx JDK_JAVA_OPTIONS '-Dawt.useSystemAAFontSettings=on -Dswing.aatext=true -Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel'
+
+# Hermes Agent command
+fish_add_path "$HOME/.local/bin"
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/nailfec/.local/bin" $PATH
