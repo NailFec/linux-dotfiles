@@ -307,7 +307,7 @@ spawn-at-startup "sh" "-c" "killall nautilus 2>/dev/null; exec /home/nailfec/.lo
 spawn-at-startup "waybar"
 spawn-at-startup "swaync"
 spawn-at-startup "kdeconnectd"
-spawn-at-startup "/home/nailfec/.config/swayidle/auto.sh"
+// Lock and sleep policy is the swayidle-auto user service, not a spawn here.
 // spawn-at-startup "/usr/bin/clash-verge"
 
 spawn-at-startup "elephant"
@@ -325,7 +325,7 @@ spawn-sh-at-startup "gnome-keyring-daemon --start --components=pkcs11,secrets,ss
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
-    // skip-at-startup
+    skip-at-startup
 }
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
