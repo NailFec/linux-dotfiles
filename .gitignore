@@ -27,6 +27,7 @@
 fish/secrets.fish
 fish/fish_variables
 
+niri/host.kdl
 kitty/*.lock
 
 **/cache/

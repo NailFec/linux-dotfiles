@@ -1,11 +1,12 @@
 set -g fish_greeting ""
+set -g fish_key_bindings fish_vi_key_bindings
 
 if status is-interactive
     # Commands to run in interactive sessions can go here
 end
 
-alias ls='eza'
-alias tree='eza --tree'
+alias ls='eza --icons=auto --color=auto'
+alias tree='eza --icons=auto --color=auto --tree'
 alias fetch='fastfetch'
 alias fetchs='fastfetch --logo none'
 alias gitl='lazygit'
@@ -51,3 +52,8 @@ end
 # bun
 set --export BUN_INSTALL "$HOME/.bun"
 set --export PATH $BUN_INSTALL/bin $PATH
+
+set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME
+set -gx PATH $HOME/.cabal/bin /home/nailfec/.ghcup/bin $PATH # ghcup-env
+set -gx JAVA_HOME /usr/lib/jvm/default
+set -gx JDK_JAVA_OPTIONS '-Dawt.useSystemAAFontSettings=on -Dswing.aatext=true -Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel'

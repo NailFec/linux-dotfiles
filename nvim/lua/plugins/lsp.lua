@@ -17,7 +17,17 @@ return {
                         },
                     },
                 },
+                sourcekit = {
+                    mason = false,
+                    filetypes = { "swift" },
+                },
             },
+        },
+    },
+    {
+        "mason-org/mason.nvim",
+        opts = {
+            ensure_installed = { "fourmolu", "hlint" },
         },
     },
 }

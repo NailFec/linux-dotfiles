@@ -1,0 +1,36 @@
+// lyric: noctalia desktop
+
+output "HDMI-A-1" {
+    // BenQ
+    mode "2560x1440@59.951"
+    scale 1.5
+    position x=2048 y=0
+}
+
+output "eDP-1" {
+    // mode "3200x2000@165.000"
+    mode "3200x2000@60.000"
+}
+
+spawn-at-startup "noctalia"
+
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    draw-border-with-background false
+    background-effect {
+        blur true
+    }
+}
+
+binds {
+    Mod+A { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    XF86Cut { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --no-save-to-file --copy-to-clipboard"; }
+    Mod+XF86Cut { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --annotate --format=webp --quality=100 --save-to-file --no-copy-to-clipboard"; }
+    XF86SelectiveScreenshot { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --no-save-to-file --copy-to-clipboard"; }
+    Mod+XF86SelectiveScreenshot { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --annotate --format=webp --quality=100 --save-to-file --no-copy-to-clipboard"; }
+    F16 { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --no-save-to-file --copy-to-clipboard"; }
+    Mod+F16 { spawn-sh "noctalia msg screenshot-region --no-show-cursor --confirm-region --remember-last-region --annotate --format=webp --quality=100 --save-to-file --no-copy-to-clipboard"; }
+}
+
+include "noctalia.kdl"

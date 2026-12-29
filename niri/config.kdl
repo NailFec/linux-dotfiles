@@ -126,16 +126,7 @@ output "DP-1" {
     position x=0 y=0
 }
 
-output "HDMI-A-1" {
-    // BenQ
-    mode "2560x1440@59.951"
-    scale 1.25
-    position x=2048 y=0
-}
-
-output "eDP-1" {
-    mode "3200x2000@165.000"
-}
+// HDMI-A-1 and eDP-1 are configured per host in hosts/<hostname>.kdl.
 
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
@@ -304,8 +295,7 @@ spawn-at-startup "/usr/lib/xdg-desktop-portal-gnome"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "sh" "-c" "killall nautilus 2>/dev/null; exec /home/nailfec/.local/bin/fm1-kitty"
 
-spawn-at-startup "waybar"
-spawn-at-startup "swaync"
+// Desktop shell (waybar/swaync or noctalia) is started per host in hosts/<hostname>.kdl.
 spawn-at-startup "kdeconnectd"
 // Lock and sleep policy is the swayidle-auto user service, not a spawn here.
 // spawn-at-startup "/usr/bin/clash-verge"
@@ -313,7 +303,6 @@ spawn-at-startup "kdeconnectd"
 spawn-at-startup "elephant"
 spawn-at-startup "walker" "--gapplication-service"
 
-spawn-at-startup "niri-wallpaper-cycle"
 layer-rule {
     match namespace="^awww-daemonbackdrop$"
     place-within-backdrop true
@@ -499,12 +488,9 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+A hotkey-overlay-title="Run an Application: walker" { spawn "walker"; }
+    // Mod+A and other host-specific binds live in hosts/<hostname>.kdl.
     Mod+B hotkey-overlay-title="Open a Browser: Vivaldi" { spawn "vivaldi"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "sh" "-c" "pidof hyprlock || hyprlock"; }
-
-    Mod+Alt+Left { spawn "niri-wallpaper-cycle" "prev"; }
-    Mod+Alt+Right { spawn "niri-wallpaper-cycle" "next"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -722,9 +708,7 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
 
-    // Move the focused window between the floating and the tiling layout.
-    Mod+V       { toggle-window-floating; }
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    // Mod+V and Mod+Shift+V are configured per host in hosts/<hostname>.kdl.
 
     // Toggle tabbed column display mode.
     // Windows in this column will appear as vertical tabs,
@@ -743,9 +727,7 @@ binds {
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
-    XF86SelectiveScreenshot { screenshot; }
-    Ctrl+XF86SelectiveScreenshot { screenshot-screen; }
-    Alt+XF86SelectiveScreenshot { screenshot-window; }
+    // Screenshot keys are configured per host in hosts/<hostname>.kdl.
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -779,3 +761,7 @@ environment {
     QT_QPA_PLATFORMTHEME "qt6ct"
     QT_QPA_PLATFORMTHEME_QT6 "qt6ct"
 }
+
+// Host-specific settings. Create this untracked symlink on each machine:
+// ln -sfn hosts/$(hostname).kdl ~/.config/niri/host.kdl
+include "host.kdl"

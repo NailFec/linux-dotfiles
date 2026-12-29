@@ -1,0 +1,31 @@
+// pivot: waybar + swaync desktop
+
+output "HDMI-A-1" {
+    // BenQ
+    mode "2560x1440@59.951"
+    scale 1.25
+    position x=2048 y=0
+}
+
+output "eDP-1" {
+    mode "3200x2000@165.000"
+}
+
+spawn-at-startup "waybar"
+spawn-at-startup "swaync"
+spawn-at-startup "niri-wallpaper-cycle"
+
+binds {
+    Mod+A hotkey-overlay-title="Run an Application: walker" { spawn "walker"; }
+
+    Mod+Alt+Left { spawn "niri-wallpaper-cycle" "prev"; }
+    Mod+Alt+Right { spawn "niri-wallpaper-cycle" "next"; }
+
+    // Move the focused window between the floating and the tiling layout.
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    XF86SelectiveScreenshot { screenshot; }
+    Ctrl+XF86SelectiveScreenshot { screenshot-screen; }
+    Alt+XF86SelectiveScreenshot { screenshot-window; }
+}
