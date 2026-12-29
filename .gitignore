@@ -27,11 +27,7 @@
 fish/secrets.fish
 fish/fish_variables
 
-!obs-studio/
-!obs-studio/basic/
-!obs-studio/basic/profiles/
-!obs-studio/basic/profiles/Untitled/
-!obs-studio/basic/profiles/Untitled/basic.ini
+kitty/*.lock
 
 **/cache/
 **/*.log

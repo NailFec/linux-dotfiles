@@ -95,3 +95,45 @@ vim.keymap.set("n", "<F9>", function()
     end
     vim.cmd("vsplit " .. dir .. "/" .. base .. next_n .. ".txt")
 end, vim.tbl_extend("force", opts, { desc = "New test file (auto-numbered)" }))
+
+-- F10: Compile + run and dump main's locals and globals
+local VARS_FLAGS = CFLAGS .. " -O0"
+
+local function run_with_vars(use_input_file)
+    if vim.fn.expand("%:e") ~= "cpp" then
+        vim.notify("Variable dump only works on .cpp files", vim.log.levels.WARN)
+        return
+    end
+    vim.cmd("write")
+    local dir = vim.fn.expand("%:p:h")
+    local file = vim.fn.expand("%:p")
+    local out = vim.fn.expand("%:p:r")
+    local base = vim.fn.expand("%:t:r")
+
+    local args = {
+        "python3",
+        vim.fn.stdpath("config") .. "/scripts/cp_vars.py",
+        "--source",
+        file,
+        "--output",
+        out,
+        "--flags=" .. VARS_FLAGS,
+    }
+
+    local input_file = use_input_file and get_latest_input(dir, base) or nil
+    if input_file then
+        vim.list_extend(args, { "--input", input_file })
+    end
+
+    local cmd = table.concat(vim.tbl_map(vim.fn.shellescape, args), " ")
+    Terminal:new({ cmd = cmd, direction = "horizontal", close_on_exit = false }):toggle()
+end
+
+vim.keymap.set("n", "<F10>", function()
+    run_with_vars(true)
+end, vim.tbl_extend("force", opts, { desc = "Compile & Run + dump variables (latest test file)" }))
+
+-- Shift+F10: Same as F10, but always read interactive stdin
+vim.keymap.set("n", "<S-F10>", function()
+    run_with_vars(false)
+end, vim.tbl_extend("force", opts, { desc = "Compile & Run + dump variables (interactive stdin)" }))

@@ -4,9 +4,24 @@ if status is-interactive
     # Commands to run in interactive sessions can go here
 end
 
-export PATH="$HOME/.local/bin:$PATH"
+alias ls='eza'
+alias tree='eza --tree'
+alias fetch='fastfetch'
+alias fetchs='fastfetch --logo none'
+alias gitl='lazygit'
+alias rm='trash'
+
+alias bbdowni='/home/nailfec/Projects/other/BBDown/artifact/BBDown -c "SESSDATA=$BILI_SESSDATA" -info'
+alias bbdown='/home/nailfec/Projects/other/BBDown/artifact/BBDown -c "SESSDATA=$BILI_SESSDATA" -e "av1,hevc,avc" --multi-thread false'
+alias cxx='clang-repl --Xcc=-std=gnu++23 --Xcc=-include --Xcc=/home/nailfec/Projects/servers/this/cpcppinit.hpp'
+alias n-disk="sudo --preserve-env=DISPLAY,WAYLAND_DISPLAY,XDG_RUNTIME_DIR,XAUTHORITY /home/nailfec/.local/bin/disktree /home/nailfec/"
+alias n-tts="docker run --gpus all -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-gpu:latest"
+
+test -f ~/.config/fish/secrets.fish; and source ~/.config/fish/secrets.fish
+
 set -gx TERMCMD kitty
-export EDITOR=nvim
+set -gx EDITOR nvim
+fish_add_path "$HOME/.local/bin"
 
 # inits
 fzf --fish | source
@@ -15,7 +30,6 @@ zoxide init --cmd cd fish | source
 # pnpm
 set -gx PNPM_HOME "$HOME/.local/share/pnpm"
 fish_add_path "$PNPM_HOME/bin"
-# pnpm end
 
 # yazi
 function yz
@@ -26,7 +40,6 @@ function yz
     end
     command rm -f -- "$tmp"
 end
-# yazi end
 
 # fzf
 # set -gx FZF_CTRL_T_COMMAND "fd --type f --hidden --follow --exclude .git"
@@ -34,16 +47,7 @@ end
 # set -gx FZF_ALT_C_COMMAND "fd --type d --hidden --follow --exclude .git"
 # set -gx FZF_ALT_C_OPTS "--preview 'eza -T --color=always --icons {} | head -200' --preview-window=right:50%"
 # set -gx FZF_DEFAULT_OPTS "--height 40% --layout=reverse --border --info=inline"
-# fzf end
 
-alias ls='eza'
-alias tree='eza --tree'
-alias fetch='fastfetch'
-alias fetchs='fastfetch --logo none'
-alias gitl="lazygit"
-alias agent="cursor-agent"
-
-alias n-scan="sudo --preserve-env=DISPLAY,WAYLAND_DISPLAY,XDG_RUNTIME_DIR,XAUTHORITY /home/nailfec/.local/bin/disktree /home/nailfec/"
-alias n-read="docker run --gpus all -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-gpu:latest"
-
-test -f ~/.config/fish/secrets.fish; and source ~/.config/fish/secrets.fish
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH
